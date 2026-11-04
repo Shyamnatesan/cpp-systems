@@ -1,6 +1,7 @@
 #pragma once
 
 #include "shyam/containers/vector.hpp"
+#include "shyam/io/fast_read_reverse_write.hpp"
 #include "shyam/memory/arena.hpp"
 #include "shyam/memory/malloc_stack.hpp"
 #include "shyam/memory/mem_pool.hpp"

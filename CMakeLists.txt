@@ -8,7 +8,6 @@ if(PROJECT_IS_TOP_LEVEL AND CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
   message(FATAL_ERROR
     "In-source builds are not supported. Configure with: cmake -S . -B build")
 endif()
-
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -52,6 +51,21 @@ function(shyam_add_example name)
     CXX_EXTENSIONS OFF)
 endfunction()
 
+function(shyam_add_optimized_example name)
+  set(target "shyam_${name}")
+  add_executable(${target} examples/${name}/main.cpp)
+  target_link_libraries(${target} PRIVATE
+    shyam::shyam
+    shyam::warnings)
+  target_compile_options(${target} PRIVATE
+    -O3 -mcpu=native -g -fno-omit-frame-pointer)
+  target_compile_definitions(${target} PRIVATE NDEBUG)
+  set_target_properties(${target} PROPERTIES
+    CXX_STANDARD 23
+    CXX_STANDARD_REQUIRED ON
+    CXX_EXTENSIONS OFF)
+endfunction()
+
 shyam_add_example(vector)
 shyam_add_example(malloc_stack)
 shyam_add_example(simple_alloc)
@@ -63,5 +77,8 @@ shyam_add_example(lock_free_ring_buffer)
 shyam_add_example(l1_cold_read_latency)
 shyam_add_example(template_metaprogramming)
 shyam_add_example(all_headers)
+shyam_add_optimized_example(fast_read_reverse_write)
 
 target_link_libraries(shyam_mutex PRIVATE Threads::Threads)
+target_compile_definitions(shyam_fast_read_reverse_write PRIVATE
+  EXPERIMENT_DIR="${CMAKE_CURRENT_SOURCE_DIR}/examples/fast_read_reverse_write")
