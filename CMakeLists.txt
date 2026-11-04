@@ -58,12 +58,14 @@ function(shyam_add_optimized_example name)
     shyam::shyam
     shyam::warnings)
   target_compile_options(${target} PRIVATE
-    -O3 -mcpu=native -g -fno-omit-frame-pointer)
+    -O3 -march=native -mtune=native -g -fno-omit-frame-pointer)
   target_compile_definitions(${target} PRIVATE NDEBUG)
   set_target_properties(${target} PROPERTIES
     CXX_STANDARD 23
     CXX_STANDARD_REQUIRED ON
     CXX_EXTENSIONS OFF)
+
+
 endfunction()
 
 shyam_add_example(vector)

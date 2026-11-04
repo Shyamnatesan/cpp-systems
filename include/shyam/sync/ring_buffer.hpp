@@ -109,12 +109,10 @@ private:
   // one full cacheline, which prevents false sharing(multiple cores constantly
   // invalidating the cacheline). So, writer_idx and reader_idx stay on
   // different cache lines. Same for reader_idx as well.
-  alignas(std::hardware_destructive_interference_size)
-      std::atomic<size_t> writer_idx_{};
+  alignas(64) std::atomic<size_t> writer_idx_{};
 
   // the index the next read comes from.
-  alignas(std::hardware_destructive_interference_size)
-      std::atomic<size_t> reader_idx_{};
+  alignas(64) std::atomic<size_t> reader_idx_{};
 
   static_assert(std::atomic<size_t>::is_always_lock_free,
                 "atomic<size_t> is not atomic in the underlying hardware");
