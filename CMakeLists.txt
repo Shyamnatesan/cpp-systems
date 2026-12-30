@@ -79,6 +79,7 @@ shyam_add_example(lock_free_ring_buffer)
 shyam_add_example(l1_cold_read_latency)
 shyam_add_example(template_metaprogramming)
 shyam_add_example(all_headers)
+shyam_add_example(design)
 shyam_add_optimized_example(fast_read_reverse_write)
 
 target_link_libraries(shyam_mutex PRIVATE Threads::Threads)
